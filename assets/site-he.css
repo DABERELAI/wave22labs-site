@@ -1,0 +1,49 @@
+/* Hebrew pages (/he/): loaded after site.css and the page's own styles. Direction and Hebrew type only. */
+body,.dl-engine{font-family:"Heebo",system-ui,sans-serif}
+/* the Latin fonts have no Hebrew letters, and Hebrew is never letter-spaced or set in mono */
+.h2,.hero h1,.next__intro h3,.next__name,.ecard__title,.fact h3,.founder__name,.founder__ph,.menu__panel a,.ehero h1,.esteps h3,.dl-h1,.dl-step h3,.dl-cta h2{font-family:"Heebo",sans-serif;font-weight:700;letter-spacing:0}
+.eyebrow,.caps,.tag,.pill,.pmeta,.ecard__top,.contact__tags,.ftr__lab,.chips li,.motion-toggle,.dl-mono{font-family:"Heebo",sans-serif;letter-spacing:0;text-transform:none}
+.eyebrow,.dl-eyebrow{font-size:15px;font-weight:500}
+.caps,.ecard__top,.tag,.pill,.pmeta,.ftr__lab,.motion-toggle{font-size:14px}
+.chips li,.dl-chips li{font-size:15px;letter-spacing:0}
+/* Heebo is wider and taller than Barlow Condensed */
+.hero h1{font-size:clamp(40px,4.4vw,56px);line-height:1.15}
+.h2{font-size:clamp(32px,3.4vw,46px);line-height:1.15}
+.split__intro .h2{font-size:clamp(32px,3vw,40px);line-height:1.18}
+.ehero h1,.dl-h1{font-size:clamp(42px,5.2vw,68px);line-height:1.1}
+.next__intro h3{font-size:30px;line-height:1.2}.next__name{font-size:23px;line-height:1.2}
+.ecard__title{font-size:29px;line-height:1.2}
+.fact h3,.founder__name,.esteps h3,.dl-step h3{font-size:22px;line-height:1.25}
+.dl-cta h2{font-size:30px;line-height:1.2}
+.menu__panel a{font-size:23px}
+.next__name--ltr{font-family:"Barlow Condensed",sans-serif;font-weight:400;font-size:28px;line-height:1.05;text-align:right}
+.lang{font-family:"Barlow",sans-serif}
+.next__item .tag{letter-spacing:0}
+h1,h2,h3,.ecard__title{text-wrap:balance}
+/* direction: the diagrams keep running left to right, as drawn */
+svg{direction:ltr}
+.menu__panel{right:auto;left:-20px}
+.esteps li:first-child{padding-left:24px;padding-right:0}
+.esteps li+li{border-left:0;border-right:1px solid #262626}
+.skip{left:auto;right:-999px}.skip:focus{left:auto;right:8px}
+@media (min-width:1024px){
+  .dl-step:last-child{padding-right:0}
+}
+@media (max-width:1023px){
+  .dl-steps{direction:rtl}
+  .esteps li,.esteps li:first-child,.dl-step,.dl-step:first-child{padding:24px 0 0 24px}
+  .esteps li+li{border-right:0}
+}
+@media (max-width:719px){
+  .hero{text-align:right}
+  .eyebrow,.ehero .eyebrow,.hero .eyebrow,.dl-eyebrow{font-size:14px}
+  .hero h1{font-size:38px}.h2,.split__intro .h2{font-size:31px;line-height:1.18}
+  .ehero h1,.dl-h1{font-size:42px}
+  .next__intro h3{font-size:27px}.next__name{font-size:22px}
+  .ecard__title{font-size:25px}
+  .fact h3,.esteps h3,.dl-step h3,.founder__name{font-size:21px}
+  .pmeta,.tag,.pill{font-size:13px}
+  .contact__tags{font-size:14px}
+  .chips li,.dl-chips li{font-size:14px}
+  .esteps li,.esteps li:first-child,.dl-step,.dl-step:first-child{padding:20px 0 0}
+}

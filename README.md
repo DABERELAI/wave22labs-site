@@ -5,6 +5,7 @@ The public website of **WAVE22 LABS LTD** (brand: WAVE22labs; company no. 515953
 - Plain static HTML/CSS with inline SVG animations. There is no build step.
 - Hosted on Cloudflare Pages. Every push to `main` deploys to https://wave22labs.com
 - Pages: `/` · `/daberelai-engine` · `/dabere-live-engine` · `/privacy` · `/dabere-live-privacy` · `/terms` · `/accessibility`
+- Hebrew pages: `/he/` · `/he/daberelai-engine` · `/he/dabere-live-engine` (files in `he/`, extra styles in `assets/site-he.css`). A text change on an English page needs the same change on its Hebrew page. `/privacy` and `/accessibility` hold both languages on one page.
 
 Contact: hello@wave22labs.com
 
