@@ -85,6 +85,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 .pcard__media:hover img{transform:scale(1.02)}
 .pcard__play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(18,18,18,.82);display:grid;place-items:center}
 .pcard__play svg{margin-left:3px}
+.pgrid--3{grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard--small{padding:32px;gap:18px}
+.pcard--small .pcard__top{min-height:34px}
+.pcard--small h3{font-size:42px}
+.pcard--small .btn{margin-top:auto}
+.pcard__links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:6px}
+.pcard__links .btn{margin-top:0}
+.pcard__links a:not(.btn){font-size:15px;font-weight:500;padding:10px 0;text-underline-offset:4px}
 .next{border-top:1px solid var(--line);margin-top:56px;padding-top:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
 .next__intro{grid-column:span 4;display:flex;flex-direction:column;gap:16px}
 .next__intro h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:36px;line-height:1.05}
@@ -192,7 +200,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 @media (max-width:1023px){
   .nav a:not(.btn){display:none}
   .sec__head{flex-direction:column;align-items:flex-start;gap:20px}
-  .pgrid,.egrid{grid-template-columns:minmax(0,1fr)}
+  .pgrid,.egrid,.pgrid--3{grid-template-columns:minmax(0,1fr)}
   .next__intro,.next__items,.split__intro,.facts,.about__intro,.founders{grid-column:1 / -1}
   .next__items{margin-top:32px}.facts,.founders{margin-top:40px}
   .ftr__brand{grid-column:1 / -1}.ftr__col{grid-column:span 3}
@@ -221,6 +229,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
   .lead{font-size:16px}
   .pcard{padding:24px 20px;gap:18px;border-radius:18px}
   .pcard h3{font-size:52px}
+  .pcard--small h3{font-size:40px}
+  .pcard__links .btn{flex-basis:100%}
   .checks li{font-size:15px;gap:10px}
   .pmeta,.tag,.pill{font-size:11px}
   .demo{font-size:16px;padding:14px 16px;gap:10px}
