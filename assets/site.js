@@ -44,6 +44,19 @@
   if(mq.addEventListener)mq.addEventListener('change',onPref);else if(mq.addListener)mq.addListener(onPref);
   /* close the mobile menu after picking a link */
   [].slice.call(document.querySelectorAll('.menu__panel a')).forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
+  /* the live captions picture plays once, when it comes into view; without this it simply shows all the words */
+  var cap=document.querySelector('.shot--live');
+  if(cap&&!mq.matches&&window.IntersectionObserver){
+    cap.classList.add('is-ready');
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){cap.classList.add('is-on');io.disconnect();}},{threshold:.5});
+    io.observe(cap);
+  }
+  /* products menu: closes after a choice, on a click elsewhere and with Escape */
+  var drop=document.querySelector('.drop');
+  if(drop){
+    document.addEventListener('click',function(e){if(!drop.contains(e.target)||e.target.closest('.drop__panel a'))drop.removeAttribute('open');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drop.open){drop.removeAttribute('open');drop.querySelector('summary').focus();}});
+  }
   /* the language switch keeps the visitor in the same section */
   [].slice.call(document.querySelectorAll('a.lang')).forEach(function(a){
     var url=a.getAttribute('href');
