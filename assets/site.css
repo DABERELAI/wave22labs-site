@@ -422,3 +422,8 @@ html.motion-paused *{animation-play-state:paused!important}
 .lang:hover{border-color:var(--ink)}
 .hdr--dark .lang{color:#fff;border-color:#4a4a4a}.hdr--dark .lang:hover{border-color:#fff}
 @media (max-width:719px){.lang{margin-inline-end:10px;font-size:14px}}
+/* the header bar keeps one order in both languages, so the switch never moves under the pointer; only the words turn */
+.hdr .wrap{direction:ltr}
+.hdr .lang{width:84px;padding:0;margin-left:24px;direction:ltr;font-family:"Barlow","Heebo",sans-serif}
+@media (max-width:719px){.hdr .lang{margin-left:16px}}
+[dir=rtl] .hdr .nav,[dir=rtl] .hdr .menu__panel{direction:rtl}
