@@ -17,12 +17,10 @@ body,.dl-engine{font-family:"Heebo",system-ui,sans-serif}
 .dl-cta h2{font-size:30px;line-height:1.2}
 .menu__panel a{font-size:23px}
 .next__name--ltr{font-family:"Barlow Condensed",sans-serif;font-weight:400;font-size:28px;line-height:1.05;text-align:right}
-.lang{font-family:"Barlow",sans-serif}
 .next__item .tag{letter-spacing:0}
 h1,h2,h3,.ecard__title{text-wrap:balance}
 /* direction: the diagrams keep running left to right, as drawn */
 svg{direction:ltr}
-.menu__panel{right:auto;left:-20px}
 .esteps li:first-child{padding-left:24px;padding-right:0}
 .esteps li+li{border-left:0;border-right:1px solid #262626}
 .skip{left:auto;right:-999px}.skip:focus{left:auto;right:8px}
