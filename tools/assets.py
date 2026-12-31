@@ -47,7 +47,10 @@ def main(check):
     for page in pages:
         for ref in re.findall(r"(?:href|src)=[\"'](/[^\"']*\.(?:css|js)(?:\?[^\"']*)?)[\"']", page.read_text("utf-8")):
             rel = page.relative_to(ROOT).as_posix()
-            if "?" in ref:
+            plain = re.sub(r"\.[0-9a-f]{8}(?=\.(?:css|js)$)", "", ref.split("?")[0].lstrip("/"))
+            if plain in FILES and "?" not in ref and ref != "/" + current(plain)[1]:
+                errors.append(f"{rel}: {ref} is not the current file, run python tools/assets.py")
+            elif "?" in ref:
                 errors.append(f"{rel}: hand-written version in {ref}")
             elif not (ROOT / ref.lstrip("/")).is_file():
                 errors.append(f"{rel}: missing file {ref}")
