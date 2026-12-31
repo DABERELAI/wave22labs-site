@@ -19,6 +19,9 @@ def current(name):
     stem, ext = name.rsplit(".", 1)
     found = [p for p in ROOT.glob(f"{stem}*.{ext}")
              if re.fullmatch(re.escape(Path(stem).name) + r"(\.[0-9a-f]{8})?\." + ext, p.name)]
+    # The old unhashed names are frozen copies for pages that were loaded before the switch; never edit them.
+    hashed = [p for p in found if p.name != Path(name).name]
+    found = hashed or found
     if len(found) != 1:
         sys.exit(f"FAIL {name}: expected exactly one file, found {[p.name for p in found]}")
     digest = hashlib.sha256(found[0].read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
